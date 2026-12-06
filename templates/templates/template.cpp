@@ -9,7 +9,7 @@ using ld = long double;
 
 constexpr int inf1 = 1E9;
 constexpr i64 inf2 = 1E18;
-constexpr int P1 = 1E9 + 7, P2 = 998'244'353;
+constexpr int P1 = 1E9 + 7, P2 = 998244353;
 constexpr double eps = 1E-10;
 // constexpr int inf = inf1;
 // constexpr i64 inf = inf2;
