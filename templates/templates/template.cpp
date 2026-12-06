@@ -1,8 +1,8 @@
 #include <bits/stdc++.h>
 
-using u32 = std::uint32_t;
-using i64 = std::int64_t;
-using u64 = std::uint64_t;
+using u32 = unsigned;
+using i64 = long long;
+using u64 = unsigned long long;
 using i128 = __int128;
 using u128 = unsigned __int128;
 using ld = long double;
