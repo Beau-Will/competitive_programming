@@ -1,0 +1,55 @@
+/*
+邻接表结构
+std::vector<std::vector<std::pair<int, T>>> adj;
+*/
+
+// at least C++17
+  auto dijkstra = [&](int s) {
+    using T = decltype(adj[0][0].second);
+    std::vector<T> dis(n + 1, std::numeric_limits<T>::max() / 2);
+    using P = std::pair<T, int>;
+    std::priority_queue<P, std::vector<P>, std::greater<P>> que;
+    dis[s] = 0;
+    que.emplace(0, s);
+    while (!que.empty()) {
+      auto [d, u] = que.top();
+      que.pop();
+      if (dis[u] != d) {
+        continue;
+      }
+      for (const auto& [v, w] : adj[u]) {
+        if (dis[v] > d + w) {
+          dis[v] = d + w;
+          que.emplace(dis[v], v);
+        }
+      }
+    }
+    return dis;
+  };
+
+// at least C++11
+  auto dijkstra = [&](int s) -> std::vector<decltype(adj[0][0].second)> {
+    using T = decltype(adj[0][0].second);
+    std::vector<T> dis(n + 1, std::numeric_limits<T>::max() / 2);
+    using P = std::pair<T, int>;
+    std::priority_queue<P, std::vector<P>, std::greater<P>> que;
+    dis[s] = 0;
+    que.emplace(0, s);
+    while (!que.empty()) {
+      T d = que.top().first;
+      int u = que.top().second;
+      que.pop();
+      if (dis[u] != d) {
+        continue;
+      }
+      for (const auto& e : adj[u]) {
+        int v = e.first;
+        T w = e.second;
+        if (dis[v] > d + w) {
+          dis[v] = d + w;
+          que.emplace(dis[v], v);
+        }
+      }
+    }
+    return dis;
+  };
