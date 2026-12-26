@@ -1,35 +1,24 @@
 struct DSU {
-  int _n;
-  std::vector<int> _fa, _size;
+  int n;
+  std::vector<int> p, siz;
   DSU() {}
-  DSU(int n) {
-    init(n);
-  }
-  void init(int n) {
-    _fa.resize(n);
-    std::iota(_fa.begin(), _fa.end(), 0);
-    _size.assign(n, 1);
+  DSU(int n_): n(n_), p(n + 1), siz(n + 1, 1) {
+    std::iota(p.begin(), p.end(), 0);
   }
   int find(int x) {
-    if (x != _fa[x]) {
-      _fa[x] = find(_fa[x]);
-    }
-    return _fa[x];
+    if (x != p[x]) p[x] = find(p[x]);
+    return p[x];
+  }
+  bool merge(int x, int y) {
+    int px = find(x), py = find(y);
+    if (px == py) return false;
+
+    if (siz[px] < siz[py]) std::swap(px, py);
+    p[py] = px;
+    siz[px] += siz[py];
+    return true;
   }
   bool same(int x, int y) {
     return find(x) == find(y);
-  }
-  int operator[](int x) {
-    return find(x);
-  }
-  bool merge(int x, int y) {
-    int fx = find(x);
-    int fy = find(y);
-    if (fx != fy) {
-      _size[fx] += _size[fy];
-      _fa[fy] = fx;
-      return true;
-    }
-    return false;
   }
 };
